@@ -1,0 +1,6 @@
+{
+  "name": "ChargeShare",
+  "description": "Peer-to-peer EV charger sharing marketplace and operations platform for Bengaluru.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

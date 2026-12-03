@@ -1,0 +1,1136 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChargeShare — Interactive Prototype</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="56e356fbe3a67155===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald': '#059669',
+        'emerald-bright': '#10B981',
+        'emerald-container': '#ECFDF5',
+        'on-emerald-container': '#065F46',
+        'ocean': '#0284C7',
+        'electric': '#2563EB',
+        'ocean-container': '#E0F2FE',
+        'on-ocean-container': '#075985',
+        'amber': '#D97706',
+        'amber-container': '#FEF3C7',
+        'on-amber-container': '#92400E',
+        'border-subtle': '#E2E8F0',
+        'slate-muted': '#475569',
+        'slate-subtle': '#64748B',
+        'light-primary': '#047857',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECFDF5',
+        'light-on-primary-container': '#065F46',
+        'light-secondary': '#0369A1',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#075985',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#92400E',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-screen bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Global Navigation Bar -->
+    <header class="bg-light-surface border-b border-border-subtle sticky top-0 z-30">
+      <div class="max-w-[1280px] mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-4">
+        <button type="button" onclick="navigateTo(&#39;discover&#39;)" class="flex items-center gap-2.5 shrink-0 text-left">
+          <div class="w-9 h-9 rounded-DEFAULT bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">ev_station</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tracking-tight">ChargeShare</span>
+        </button>
+
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-1 overflow-x-auto">
+          <button type="button" data-nav="discover" onclick="navigateTo(&#39;discover&#39;)" class="nav-tab px-3 py-1.5 rounded-DEFAULT bg-ocean-container text-on-ocean-container font-label text-label-md whitespace-nowrap">Discover &amp; Book</button>
+          <button type="button" data-nav="owner" onclick="navigateTo(&#39;owner&#39;)" class="nav-tab px-3 py-1.5 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-md whitespace-nowrap">Owner Studio</button>
+          <button type="button" data-nav="session" onclick="navigateTo(&#39;session&#39;)" class="nav-tab px-3 py-1.5 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-md whitespace-nowrap">Active Session</button>
+          <button type="button" data-nav="trust" onclick="navigateTo(&#39;trust&#39;)" class="nav-tab px-3 py-1.5 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-md whitespace-nowrap">Trust &amp; Safety</button>
+          <button type="button" data-nav="payments" onclick="navigateTo(&#39;payments&#39;)" class="nav-tab px-3 py-1.5 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-md whitespace-nowrap">Payments &amp; Ops</button>
+          <button type="button" data-nav="roadmap" onclick="navigateTo(&#39;payments&#39;, &#39;roadmapSection&#39;)" class="nav-tab px-3 py-1.5 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-md whitespace-nowrap">Roadmap</button>
+        </nav>
+
+        <div class="flex items-center gap-2.5 shrink-0 relative">
+          <div role="group" aria-label="Role switcher" class="hidden sm:flex items-center bg-light-surface-container p-1 rounded-full border border-border-subtle">
+            <button type="button" data-role="Driver" onclick="switchRole(&#39;Driver&#39;)" class="role-btn px-2.5 py-1 rounded-full bg-light-surface text-light-on-surface font-label text-label-md shadow-sm">Driver</button>
+            <button type="button" data-role="Owner" onclick="switchRole(&#39;Owner&#39;)" class="role-btn px-2.5 py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">Owner</button>
+            <button type="button" data-role="Ops" onclick="switchRole(&#39;Ops&#39;)" class="role-btn px-2.5 py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">Ops</button>
+          </div>
+          <button id="notifBtn" onclick="toggleNotifs()" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface hover:bg-light-surface-container text-light-on-surface-variant border border-border-subtle">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">notifications</span>
+            <span id="notifDot" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-electric"></span>
+          </button>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 bg-emerald-container text-on-emerald-container px-2.5 py-1 rounded-full font-label text-label-md whitespace-nowrap">
+            <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-md">Verified Account</span>
+          </span>
+
+          <!-- Notification Popover -->
+          <div id="notifMenu" class="hidden absolute right-0 top-12 w-80 bg-light-surface border border-border-subtle rounded-md shadow-lg p-4 z-40 flex flex-col gap-3">
+            <div class="flex items-center justify-between border-b border-border-subtle pb-2">
+              <span class="font-title text-label-lg text-light-on-surface">Notifications</span>
+              <button type="button" onclick="toggleNotifs()" class="text-label-sm text-light-secondary">Close</button>
+            </div>
+            <div class="text-body-sm text-light-on-surface-variant flex flex-col gap-2.5">
+              <div class="p-2.5 rounded-DEFAULT bg-light-surface-container-low border border-border-subtle">
+                <p class="font-label text-label-md text-light-on-surface">Slot Ready · Indiranagar 100ft Rd</p>
+                <p>Smart Lock PIN #4829 active for 6:00 PM – 8:00 PM.</p>
+              </div>
+              <div class="p-2.5 rounded-DEFAULT bg-light-surface-container-low border border-border-subtle">
+                <p class="font-label text-label-md text-light-on-surface">UPI Settlement Complete</p>
+                <p>₹233.56 settled for CS-BLR-8841.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Toast Banner -->
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-light-on-surface text-light-surface px-4 py-3 rounded-DEFAULT shadow-lg flex items-center gap-2.5 font-label text-label-md">
+      <span class="material-symbols-outlined text-[18px] text-emerald-bright" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+      <span id="toastText">Action completed</span>
+    </div>
+
+    <!-- VIEW 1: DRIVER DISCOVERY -->
+    <section data-view="discover" class="flex-1 max-w-[1280px] w-full mx-auto px-4 lg:px-6 py-8 flex flex-col gap-8">
+      <div class="flex flex-col gap-5">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Turn idle private chargers into a shared network</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Book verified residential &amp; apartment EV chargers across Bengaluru.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 self-start md:self-auto bg-light-surface text-light-on-surface-variant border border-border-subtle px-3 py-1.5 rounded-full font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">schedule</span>
+            <span>Bookable only during owner-opened time slots</span>
+          </span>
+        </div>
+
+        <!-- 5-Step Journey Bar -->
+        <div class="bg-light-surface border border-border-subtle rounded-md px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-mono-md flex items-center justify-center">1</span><span class="font-label text-label-md text-light-on-surface-variant">List</span></div>
+          <span class="material-symbols-outlined text-[16px] text-slate-subtle hidden sm:inline" aria-hidden="true">arrow_forward</span>
+          <div class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-ocean-container text-on-ocean-container font-mono text-mono-md flex items-center justify-center">2</span><span class="font-label text-label-md text-light-secondary">Discover</span></div>
+          <span class="material-symbols-outlined text-[16px] text-slate-subtle hidden sm:inline" aria-hidden="true">arrow_forward</span>
+          <div class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-mono-md flex items-center justify-center">3</span><span class="font-label text-label-md text-light-on-surface-variant">Book</span></div>
+          <span class="material-symbols-outlined text-[16px] text-slate-subtle hidden sm:inline" aria-hidden="true">arrow_forward</span>
+          <div class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-mono-md flex items-center justify-center">4</span><span class="font-label text-label-md text-light-on-surface-variant">Charge</span></div>
+          <span class="material-symbols-outlined text-[16px] text-slate-subtle hidden sm:inline" aria-hidden="true">arrow_forward</span>
+          <div class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-mono-md flex items-center justify-center">5</span><span class="font-label text-label-md text-light-on-surface-variant">Settle</span></div>
+        </div>
+
+        <!-- Hero Search Bar -->
+        <form onsubmit="event.preventDefault(); filterChargers();" class="bg-light-surface border border-border-subtle rounded-md p-5 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
+          <label class="lg:col-span-3 flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface-variant">Location</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-slate-subtle absolute left-3 pointer-events-none" aria-hidden="true">location_on</span>
+              <input id="searchLoc" type="text" value="Indiranagar, Bengaluru" class="w-full bg-light-surface-container-low border border-border-subtle rounded-DEFAULT pl-9 pr-3 py-2 text-body-md text-light-on-surface focus:border-ocean focus:ring-1 focus:ring-ocean">
+            </div>
+          </label>
+          <label class="lg:col-span-3 flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface-variant">Date &amp; Time Window</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-slate-subtle absolute left-3 pointer-events-none" aria-hidden="true">calendar_today</span>
+              <input type="text" value="Today · 6:00 PM – 8:00 PM" class="w-full bg-light-surface-container-low border border-border-subtle rounded-DEFAULT pl-9 pr-3 py-2 text-body-md text-light-on-surface focus:border-ocean focus:ring-1 focus:ring-ocean">
+            </div>
+          </label>
+          <label class="lg:col-span-2 flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface-variant">Connector</span>
+            <select id="filterConnector" onchange="filterChargers()" class="w-full bg-light-surface-container-low border border-border-subtle rounded-DEFAULT px-3 py-2 text-body-md text-light-on-surface focus:border-ocean focus:ring-1 focus:ring-ocean">
+              <option value="all" selected>All Connectors</option>
+              <option value="Type 2">Type 2 (AC)</option>
+              <option value="CCS2">CCS2 (DC Fast)</option>
+            </select>
+          </label>
+          <label class="lg:col-span-1 flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface-variant">Min kW</span>
+            <select id="filterKw" onchange="filterChargers()" class="w-full bg-light-surface-container-low border border-border-subtle rounded-DEFAULT px-2.5 py-2 text-body-md text-light-on-surface tabular-nums focus:border-ocean focus:ring-1 focus:ring-ocean">
+              <option value="0" selected>Any</option>
+              <option value="7.4">7.4+</option>
+              <option value="22">22+</option>
+            </select>
+          </label>
+          <label class="lg:col-span-1 flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface-variant">Max ₹</span>
+            <input id="filterPrice" type="number" value="25" min="10" max="40" onchange="filterChargers()" class="w-full bg-light-surface-container-low border border-border-subtle rounded-DEFAULT px-3 py-2 text-body-md text-light-on-surface tabular-nums focus:border-ocean focus:ring-1 focus:ring-ocean">
+          </label>
+          <div class="lg:col-span-2">
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-light-surface hover:bg-light-surface-container text-light-on-surface border border-border-subtle px-4 py-2 rounded-DEFAULT font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">search</span>
+              <span>Search Slots</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <aside class="lg:col-span-3 bg-light-surface border border-border-subtle rounded-md p-6 flex flex-col gap-5">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-border-subtle">
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface">Ranking Weights</h2>
+              <p class="text-body-sm text-light-on-surface-variant">Tune your Smart Match</p>
+            </div>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="smartMatchToggle" type="checkbox" checked class="rounded-sm text-light-primary focus:ring-emerald border-border-subtle">
+              <span class="font-label text-label-md text-on-emerald-container">Match %</span>
+            </label>
+          </div>
+          <div class="flex flex-col gap-4">
+            <label class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between"><span class="font-label text-label-md text-light-on-surface">Distance</span><span id="val-distance" class="font-mono text-mono-md text-light-secondary tabular-nums">85%</span></div>
+              <input type="range" min="0" max="100" value="85" oninput="document.getElementById(&#39;val-distance&#39;).textContent=this.value+&#39;%&#39;" class="w-full accent-ocean">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between"><span class="font-label text-label-md text-light-on-surface">Price (₹/kWh)</span><span id="val-price" class="font-mono text-mono-md text-light-secondary tabular-nums">70%</span></div>
+              <input type="range" min="0" max="100" value="70" oninput="document.getElementById(&#39;val-price&#39;).textContent=this.value+&#39;%&#39;" class="w-full accent-ocean">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between"><span class="font-label text-label-md text-light-on-surface">Charging Speed (kW)</span><span id="val-speed" class="font-mono text-mono-md text-light-secondary tabular-nums">60%</span></div>
+              <input type="range" min="0" max="100" value="60" oninput="document.getElementById(&#39;val-speed&#39;).textContent=this.value+&#39;%&#39;" class="w-full accent-ocean">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between"><span class="font-label text-label-md text-light-on-surface">Trust Rating</span><span id="val-trust" class="font-mono text-mono-md text-light-secondary tabular-nums">90%</span></div>
+              <input type="range" min="0" max="100" value="90" oninput="document.getElementById(&#39;val-trust&#39;).textContent=this.value+&#39;%&#39;" class="w-full accent-ocean">
+            </label>
+          </div>
+        </aside>
+
+        <div class="lg:col-span-9 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <div id="chargerList" class="xl:col-span-7 flex flex-col gap-4"></div>
+
+          <!-- Interactive Bengaluru Map Pin View -->
+          <div class="xl:col-span-5 bg-light-surface border border-border-subtle rounded-md overflow-hidden shadow-sm sticky top-24">
+            <div class="px-5 py-3.5 border-b border-border-subtle flex items-center justify-between">
+              <span class="font-title text-title-md text-light-on-surface">Bengaluru Live Map</span>
+              <span id="mapOpenCount" class="font-label text-label-md text-light-primary">4 slots open now</span>
+            </div>
+            <div class="relative h-[480px] bg-light-surface-container overflow-hidden">
+              <svg viewBox="0 0 400 480" class="w-full h-full" aria-label="Bengaluru EV charger map">
+                <rect width="400" height="480" fill="#F1F5F9"></rect>
+                <path d="M0 90 L400 120 M0 230 L400 200 M0 350 L400 380 M90 0 L120 480 M240 0 L215 480 M340 0 L360 480" stroke="#E2E8F0" stroke-width="6" fill="none"></path>
+                <path d="M50 0 Q180 220 390 310" stroke="#CBD5E1" stroke-width="10" fill="none"></path>
+                <circle cx="170" cy="180" r="110" fill="#0284C7" fill-opacity="0.06" stroke="#0284C7" stroke-opacity="0.25" stroke-dasharray="4 4"></circle>
+                <text x="128" y="88" fill="#64748B" font-size="11" font-family="Instrument Sans" font-weight="600">INDIRANAGAR</text>
+                <text x="86" y="295" fill="#64748B" font-size="11" font-family="Instrument Sans" font-weight="600">KORAMANGALA</text>
+                <text x="195" y="405" fill="#64748B" font-size="11" font-family="Instrument Sans" font-weight="600">HSR LAYOUT</text>
+                <text x="285" y="155" fill="#64748B" font-size="11" font-family="Instrument Sans" font-weight="600">WHITEFIELD</text>
+              </svg>
+
+              <button type="button" onclick="selectPin(0)" class="map-pin absolute top-28 left-32 bg-light-primary text-light-on-primary px-2.5 py-1 rounded-full font-mono text-label-md shadow-md flex items-center gap-1 border-2 border-light-surface"><span>₹16</span><span>7.4kW</span></button>
+              <button type="button" onclick="selectPin(1)" class="map-pin absolute top-64 left-24 bg-light-surface text-light-on-surface px-2.5 py-1 rounded-full font-mono text-label-md shadow-md border border-ocean flex items-center gap-1"><span>₹18</span><span class="text-light-secondary">22kW</span></button>
+              <button type="button" onclick="selectPin(2)" class="map-pin absolute top-80 left-52 bg-light-surface text-light-on-surface px-2.5 py-1 rounded-full font-mono text-label-md shadow-md border border-border-subtle flex items-center gap-1"><span>₹15</span><span class="text-light-secondary">7.4kW</span></button>
+              <button type="button" onclick="selectPin(3)" class="map-pin absolute top-40 left-64 bg-light-surface text-light-on-surface px-2.5 py-1 rounded-full font-mono text-label-md shadow-md border border-border-subtle flex items-center gap-1"><span>₹20</span><span class="text-light-secondary">30kW</span></button>
+
+              <div class="absolute bottom-3 left-3 right-3 bg-light-surface border border-border-subtle rounded-DEFAULT p-3.5 shadow-md flex items-center justify-between gap-3">
+                <div>
+                  <p id="mapCardTitle" class="font-title text-label-lg text-light-on-surface">Indiranagar 100ft Rd Driveway</p>
+                  <p id="mapCardMeta" class="text-body-sm text-light-on-surface-variant">0.8 km · Open 6:00 PM – 8:00 PM</p>
+                </div>
+                <button type="button" onclick="openCharger(selectedPinIdx)" class="bg-light-primary text-light-on-primary px-3 py-1.5 rounded-DEFAULT font-label text-label-md shrink-0">Book</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: CHARGER DETAILS & CHECKOUT -->
+    <section data-view="details" class="hidden flex-1 max-w-[1280px] w-full mx-auto px-4 lg:px-6 py-8 flex flex-col gap-8">
+      <div class="flex items-center gap-2 text-body-sm text-light-on-surface-variant">
+        <button type="button" onclick="navigateTo(&#39;discover&#39;)" class="hover:text-light-secondary inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span>Back to Bengaluru results</span>
+        </button>
+        <span>/</span>
+        <span id="detailBreadcrumb" class="text-light-on-surface font-label">Indiranagar 100ft Rd Driveway</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-8 flex flex-col gap-8">
+          <div class="bg-light-surface border border-border-subtle rounded-md overflow-hidden shadow-sm">
+            <div class="grid grid-cols-1 md:grid-cols-12">
+              <img id="detailImg" src="https://lh3.googleusercontent.com/aida/ALJJyrApPEXbMMWe3U6PGChwZr7cjQWmNrzWzXoDf8JAm4C8X9DeIolIfWEpCKPNmHqAXNXe8FFPvMKgw2d7udvxWyJ_GGpYhzJ6cU8_uRnSrCua1oYwu5d-HiBSDGd_h4tRP9NiTX-8pbbF1xwpnR-TdW1BmHvXfrTFnwSl66aLdc1IGPjfwqfFPu6CMhULGYhLL7Z_6LDQg718iPqWdNiPIfjgazJoFoCgNirsftlovEswmPSwkYBe1gcuNGtL77V8" alt="Charger bay" class="md:col-span-5 w-full h-56 md:h-full object-cover" data-stitch-original-src="373ddb42cf9d2739===../../images/charger_indiranagar.jpg">
+              <div class="md:col-span-7 p-6 flex flex-col justify-between gap-5">
+                <div class="flex flex-col gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1 bg-light-surface-container text-light-on-surface-variant border border-border-subtle px-2.5 py-0.5 rounded-full font-label text-label-md">
+                      <span class="material-symbols-outlined text-[14px] text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+                      <span>Verified Host</span>
+                    </span>
+                    <span id="detailAccess" class="bg-light-surface-container text-light-on-surface-variant px-2.5 py-0.5 rounded-full font-label text-label-md">Covered Driveway</span>
+                  </div>
+                  <h1 id="detailTitle" class="font-headline text-headline-lg text-light-on-surface">Indiranagar 100ft Rd Driveway</h1>
+                  <p id="detailAddress" class="text-body-md text-light-on-surface-variant">12th Main, HAL 2nd Stage, Indiranagar · 0.8 km away</p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 pt-4 border-t border-border-subtle">
+                  <div>
+                    <span class="text-label-sm text-light-on-surface-variant block">Power &amp; Port</span>
+                    <span id="detailSpec" class="inline-flex items-center gap-1 bg-ocean-container text-on-ocean-container px-2 py-0.5 rounded-DEFAULT font-mono text-mono-md mt-1">7.4 kW Type 2</span>
+                  </div>
+                  <div>
+                    <span class="text-label-sm text-light-on-surface-variant block">Energy Rate</span>
+                    <span id="detailRate" class="font-headline text-headline-md text-light-on-surface tabular-nums mt-0.5 block">₹16/kWh</span>
+                  </div>
+                  <div>
+                    <span class="text-label-sm text-light-on-surface-variant block">Host</span>
+                    <div class="flex items-center gap-2 mt-1">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmDo4EXhAjrurX5ZkMLxKS0eL4bXiL0K2VmL9W1kr27B8WG6_z1NrfRgvwSypQy_OA6k_UJNyd2bZse_fCwp_6AdVRaJxs7-71JHZQvZJdRqQYdKltzSZwpH1vGSkHnj-BR9iPNWvuXF-B-g6KVq6c3HkcLfwHCojUkadF66MaNRK61rlm5k_wZZ2SEpb8sngaHGsAxZh2gUVTb81ZdFnnVTMcSqMIj-apB6V2GFzWzdnMGRA" alt="Ananya Rao" class="w-6 h-6 rounded-full object-cover" data-stitch-original-src="e787093ae460dd38===../../images/avatar_host.jpg">
+                      <span id="detailHost" class="font-label text-label-md text-light-on-surface">Ananya R. · 4.9★</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-light-surface border border-border-subtle rounded-md p-6 shadow-sm flex flex-col gap-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Time-Slot Availability Calendar</h2>
+                <p class="text-body-sm text-light-on-surface-variant">Select a contiguous open window.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 text-label-md">
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-container border border-light-primary"></span>Open</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-ocean-container border border-ocean"></span>Reserved</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-container border border-amber"></span>In-Use</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-light-surface-container border border-border-subtle"></span>Blocked</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="slotGrid">
+              <button type="button" disabled class="p-3 rounded-DEFAULT border border-border-subtle bg-light-surface-container text-left cursor-not-allowed"><span class="font-mono text-mono-md text-light-on-surface-variant block">09:00 – 11:00 AM</span><span class="font-label text-label-sm text-light-on-surface-variant">Blocked by Owner</span></button>
+              <button type="button" disabled class="p-3 rounded-DEFAULT border border-ocean bg-ocean-container text-left cursor-not-allowed"><span class="font-mono text-mono-md text-on-ocean-container block">11:30 – 01:30 PM</span><span class="font-label text-label-sm text-on-ocean-container">Reserved</span></button>
+              <button type="button" disabled class="p-3 rounded-DEFAULT border border-amber bg-amber-container text-left cursor-not-allowed"><span class="font-mono text-mono-md text-on-amber-container block">02:00 – 04:00 PM</span><span class="font-label text-label-sm text-on-amber-container">In-Use Now</span></button>
+              <button type="button" disabled class="p-3 rounded-DEFAULT border border-border-subtle bg-light-surface-container text-left cursor-not-allowed"><span class="font-mono text-mono-md text-light-on-surface-variant block">04:00 – 05:30 PM</span><span class="font-label text-label-sm text-light-on-surface-variant">Buffer / Blocked</span></button>
+
+              <button type="button" data-slot="6:00 PM – 8:00 PM (2 hrs)" data-hrs="2" class="slot-btn p-3 rounded-DEFAULT border-2 border-light-primary bg-emerald-container text-left"><span class="font-mono text-mono-md text-on-emerald-container block">06:00 – 08:00 PM</span><span class="font-label text-label-sm text-on-emerald-container">Selected · Open</span></button>
+              <button type="button" data-slot="8:30 PM – 10:30 PM (2 hrs)" data-hrs="2" class="slot-btn p-3 rounded-DEFAULT border border-light-primary bg-light-surface hover:bg-emerald-container text-left"><span class="font-mono text-mono-md text-light-on-surface block">08:30 – 10:30 PM</span><span class="font-label text-label-sm text-light-primary">Open</span></button>
+              <button type="button" data-slot="10:30 PM – 11:30 PM (1 hr)" data-hrs="1" class="slot-btn p-3 rounded-DEFAULT border border-light-primary bg-light-surface hover:bg-emerald-container text-left"><span class="font-mono text-mono-md text-light-on-surface block">10:30 – 11:30 PM</span><span class="font-label text-label-sm text-light-primary">Open</span></button>
+              <button type="button" disabled class="p-3 rounded-DEFAULT border border-border-subtle bg-light-surface-container text-left cursor-not-allowed"><span class="font-mono text-mono-md text-light-on-surface-variant block">11:30 – 06:00 AM</span><span class="font-label text-label-sm text-light-on-surface-variant">Owner Overnight</span></button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-4 bg-light-surface border border-border-subtle rounded-md p-6 shadow-sm flex flex-col gap-5 sticky top-24">
+          <div class="flex items-center justify-between pb-3 border-b border-border-subtle">
+            <h2 class="font-headline text-headline-md text-light-on-surface">Booking Summary</h2>
+            <span id="summaryRate" class="font-mono text-mono-md text-light-secondary tabular-nums">₹16/kWh</span>
+          </div>
+          <div class="flex flex-col gap-3">
+            <div class="bg-light-surface-container-low border border-border-subtle rounded-DEFAULT p-3.5">
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Selected Window</span>
+              <span id="summarySlot" class="font-mono text-mono-md text-light-on-surface">6:00 PM – 8:00 PM (2 hrs)</span>
+            </div>
+            <div class="bg-light-surface-container-low border border-border-subtle rounded-DEFAULT p-3.5 flex items-center justify-between gap-2">
+              <div>
+                <span class="font-label text-label-sm text-light-on-surface-variant block">Vehicle Connector</span>
+                <span id="summaryVehicle" class="font-label text-label-md text-light-on-surface">Tata Nexon EV · Type 2</span>
+              </div>
+              <span class="inline-flex items-center gap-1 font-label text-label-md text-on-emerald-container bg-emerald-container px-2.5 py-1 rounded-full">Compatible ✓</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-2.5 pt-3 border-t border-border-subtle text-body-md">
+            <div class="flex items-center justify-between">
+              <span class="text-light-on-surface-variant">Energy Estimate (<span id="summaryKwh" class="tabular-nums">14.8</span> kWh)</span>
+              <span id="summaryEnergy" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹236.80</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-light-on-surface-variant">Disclosed Booking Fee (incl. GST)</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums">₹18.00</span>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-border-subtle">
+              <span class="font-title text-title-md text-light-on-surface">Total Payable</span>
+              <span id="summaryTotal" class="font-headline text-headline-md text-light-on-surface tabular-nums">₹254.80</span>
+            </div>
+          </div>
+          <button type="button" onclick="confirmBooking()" class="w-full inline-flex items-center justify-center gap-2 bg-light-primary hover:bg-emerald text-light-on-primary px-5 py-3 rounded-DEFAULT font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+            <span id="payBtnText">Confirm &amp; Pay ₹254.80</span>
+          </button>
+          <details class="border-t border-border-subtle pt-3 text-body-sm text-light-on-surface-variant">
+            <summary class="font-label text-label-md text-light-on-surface cursor-pointer select-none">Tariff &amp; auto-refund policy</summary>
+            <p class="mt-2">Unused kWh is automatically refunded to your UPI handle within 5 minutes of unplugging.</p>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ACTIVE SESSION -->
+    <section data-view="session" class="hidden flex-1 max-w-[1280px] w-full mx-auto px-4 lg:px-6 py-8 flex flex-col gap-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface">Active Charging Session</h1>
+          <p class="text-body-md text-light-on-surface-variant">Booking <span class="font-mono text-mono-md text-light-on-surface">CS-BLR-8841</span> · <span id="sessionChargerName">Indiranagar 100ft Rd Driveway</span></p>
+        </div>
+        <span id="sessionStatusBadge" class="inline-flex items-center gap-2 self-start bg-emerald-container text-on-emerald-container px-3 py-1.5 rounded-full font-label text-label-md">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-bright"></span>
+          <span>Charging Active · 7.2 kW</span>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 bg-light-surface border border-border-subtle rounded-md p-6 shadow-sm flex flex-col sm:flex-row items-center gap-8">
+          <div class="relative w-48 h-48 shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 180 180" class="w-full h-full -rotate-90" aria-label="Charging progress">
+              <defs><linearGradient id="chargeRing" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#059669"></stop><stop offset="100%" stop-color="#0284C7"></stop></linearGradient></defs>
+              <circle cx="90" cy="90" r="76" stroke="#E2E8F0" stroke-width="14" fill="none"></circle>
+              <circle id="sessionRing" cx="90" cy="90" r="76" stroke="url(#chargeRing)" stroke-width="14" stroke-linecap="round" stroke-dasharray="477.5" stroke-dashoffset="114.6" fill="none"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Delivered</span>
+              <span id="sessionKwh" class="font-display text-display-lg-mobile text-light-on-surface tabular-nums">14.2 kWh</span>
+              <span id="sessionPct" class="font-mono text-mono-md text-light-secondary">76% Target</span>
+            </div>
+          </div>
+
+          <div class="flex-1 w-full grid grid-cols-2 gap-4">
+            <div class="bg-light-surface-container-low border border-border-subtle rounded-DEFAULT p-4">
+              <span class="font-label text-label-md text-light-on-surface-variant block">Current Rate</span>
+              <span id="sessionKw" class="font-headline text-headline-lg text-light-secondary tabular-nums">7.2 kW</span>
+            </div>
+            <div class="bg-light-surface-container-low border border-border-subtle rounded-DEFAULT p-4">
+              <span class="font-label text-label-md text-light-on-surface-variant block">Remaining Window</span>
+              <span id="sessionTimer" class="font-mono text-headline-md text-light-on-surface tabular-nums">01:18:45</span>
+            </div>
+            <div class="bg-light-surface-container-low border border-border-subtle rounded-DEFAULT p-4">
+              <span class="font-label text-label-md text-light-on-surface-variant block">Live Session Cost</span>
+              <span id="sessionCost" class="font-headline text-headline-lg text-light-primary tabular-nums">₹227.20</span>
+            </div>
+            <div class="bg-light-surface-container-low border border-border-subtle rounded-DEFAULT p-4">
+              <span class="font-label text-label-md text-light-on-surface-variant block">Tariff</span>
+              <span id="sessionTariff" class="font-headline text-headline-lg text-light-on-surface tabular-nums">₹16/kWh</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-light-surface border border-border-subtle rounded-md p-6 shadow-sm flex flex-col justify-between gap-5">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-headline text-headline-md text-light-on-surface">Verified Access &amp; Safety</h2>
+              <span class="bg-light-surface-container text-light-on-surface-variant border border-border-subtle px-2.5 py-0.5 rounded-full font-label text-label-md">Gate Verified</span>
+            </div>
+            <div class="bg-light-surface-container-low border border-border-subtle rounded-DEFAULT p-4 flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Driveway &amp; Bay Access</span>
+              <p class="text-body-sm text-light-on-surface-variant">Smart Lock PIN: <span class="font-mono text-mono-md text-light-on-surface">#4829</span> · Covered Bay B2.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="toggleCharging(true)" class="inline-flex items-center justify-center gap-1.5 bg-light-surface hover:bg-light-surface-container text-light-on-surface border border-border-subtle px-4 py-2.5 rounded-DEFAULT font-label text-label-md">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">play_arrow</span>
+              <span>Start Session</span>
+            </button>
+            <button type="button" onclick="toggleCharging(false)" class="inline-flex items-center justify-center gap-1.5 bg-light-error hover:bg-light-on-error-container text-light-on-error px-4 py-2.5 rounded-DEFAULT font-label text-label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">stop</span>
+              <span>Stop Session</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;Calling 24×7 Bengaluru Safety Desk...&#39;)" class="inline-flex items-center justify-center gap-1.5 bg-light-surface hover:bg-light-surface-container text-light-on-surface border border-border-subtle px-4 py-2 rounded-DEFAULT font-label text-label-md">
+              <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">call</span>
+              <span>Emergency Contact</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;Incident ticket opened for human ops review.&#39;)" class="inline-flex items-center justify-center gap-1.5 bg-light-surface hover:bg-light-error-container text-light-error border border-border-subtle px-4 py-2 rounded-DEFAULT font-label text-label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">flag</span>
+              <span>Report Incident</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-light-surface border border-border-subtle rounded-md p-6 shadow-sm flex flex-col gap-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-border-subtle">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface">Post-Session Two-Way Review</h2>
+            <p class="text-body-sm text-light-on-surface-variant">Mutual ratings keep Bengaluru’s peer-to-peer charging network trustworthy.</p>
+          </div>
+          <span class="font-label text-label-md text-light-on-surface-variant">Unlocks instant settlement</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-light-surface-container-low border border-border-subtle rounded-DEFAULT p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmDo4EXhAjrurX5ZkMLxKS0eL4bXiL0K2VmL9W1kr27B8WG6_z1NrfRgvwSypQy_OA6k_UJNyd2bZse_fCwp_6AdVRaJxs7-71JHZQvZJdRqQYdKltzSZwpH1vGSkHnj-BR9iPNWvuXF-B-g6KVq6c3HkcLfwHCojUkadF66MaNRK61rlm5k_wZZ2SEpb8sngaHGsAxZh2gUVTb81ZdFnnVTMcSqMIj-apB6V2GFzWzdnMGRA" alt="Ananya Rao" class="w-10 h-10 rounded-full object-cover" data-stitch-original-src="e787093ae460dd38===../../images/avatar_host.jpg">
+                <div><p class="font-title text-title-md text-light-on-surface">Rate Host: Ananya Rao</p><p class="text-body-sm text-light-on-surface-variant">Driver view · Charger &amp; access clarity</p></div>
+              </div>
+              <div class="flex items-center gap-0.5 text-amber">
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              </div>
+            </div>
+            <textarea rows="2" class="w-full bg-light-surface border border-border-subtle rounded-DEFAULT px-3 py-2 text-body-sm text-light-on-surface">Clean covered bay, PIN worked right away, steady 7.2 kW charge.</textarea>
+          </div>
+
+          <div class="bg-light-surface-container-low border border-border-subtle rounded-DEFAULT p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBreP5BbkXebxoesg9P5gpLFbFfNtDX7WsmnP0p5LW9t98XzfTq0VAUROm3d6qLdzV1JEywROjSpZlygEekt3kXtPHn4t9wW3QnNrzHbjrDIMYJibN83JQgvAWP4yfAyGkXIQzyAVf1q-lpWmRUTkBeXeZcbHA5smZOD0kokQYxBhHNchMkINaQz4mimMOxGrf3y0oBdZaKfBxsASFvLLBYv2BqT5RMHBho5Y5zi60kFIE-Tp8019U" alt="Rohan Menon" class="w-10 h-10 rounded-full object-cover" data-stitch-original-src="bf3438672ca996f8===../../images/avatar_driver.jpg">
+                <div><p class="font-title text-title-md text-light-on-surface">Rate Driver: Rohan Menon</p><p class="text-body-sm text-light-on-surface-variant">Owner view · Punctuality &amp; bay care</p></div>
+              </div>
+              <div class="flex items-center gap-0.5 text-amber">
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              </div>
+            </div>
+            <textarea rows="2" class="w-full bg-light-surface border border-border-subtle rounded-DEFAULT px-3 py-2 text-body-sm text-light-on-surface">Arrived on schedule, parked cleanly, unplugged 10 mins before slot end.</textarea>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="button" onclick="completeSession()" class="inline-flex items-center gap-2 bg-light-primary hover:bg-emerald text-light-on-primary px-5 py-2.5 rounded-DEFAULT font-label text-label-lg">
+            <span>Submit Review &amp; Complete Session</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: OWNER STUDIO -->
+    <section data-view="owner" class="hidden flex-1 max-w-[1280px] w-full mx-auto px-4 lg:px-6 py-8 flex flex-col gap-8">
+      <div>
+        <h1 class="font-headline text-headline-lg text-light-on-surface">Owner Listing Manager &amp; Dynamic Rate Studio</h1>
+        <p class="text-body-md text-light-on-surface-variant">Manage your charger availability windows and optimize ₹/kWh pricing for Bengaluru demand.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+        <article class="bg-light-surface border border-border-subtle rounded-md p-5 shadow-sm flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between"><span class="font-label text-label-md text-light-on-surface-variant">Total Earnings</span><span class="bg-emerald-container text-on-emerald-container px-2 py-0.5 rounded-full font-label text-label-sm">+18% MoM</span></div>
+          <p class="font-display text-display-lg-mobile text-light-on-surface tabular-nums">₹18,450</p>
+        </article>
+        <article class="bg-light-surface border border-border-subtle rounded-md p-5 shadow-sm flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between"><span class="font-label text-label-md text-light-on-surface-variant">Idle Hours Shared</span><span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">schedule</span></div>
+          <p class="font-display text-display-lg-mobile text-light-on-surface tabular-nums">64 hrs</p>
+        </article>
+        <article class="bg-light-surface border border-border-subtle rounded-md p-5 shadow-sm flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between"><span class="font-label text-label-md text-light-on-surface-variant">Utilization Rate</span><span class="bg-light-surface-container text-light-on-surface-variant px-2 py-0.5 rounded-full font-label text-label-sm">Target 40%</span></div>
+          <p class="font-display text-display-lg-mobile text-light-secondary tabular-nums">42%</p>
+        </article>
+        <article class="bg-light-surface border border-border-subtle rounded-md p-5 shadow-sm flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between"><span class="font-label text-label-md text-light-on-surface-variant">Host Rating</span><span class="material-symbols-outlined text-[18px] text-amber" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span></div>
+          <p class="font-display text-display-lg-mobile text-light-on-surface tabular-nums">4.9 ★</p>
+        </article>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 bg-light-surface border border-border-subtle rounded-md p-6 shadow-sm flex flex-col gap-6">
+          <div class="flex items-center justify-between pb-4 border-b border-border-subtle">
+            <h2 class="font-headline text-headline-md text-light-on-surface">Add / Edit Charger</h2>
+            <span class="bg-emerald-container text-on-emerald-container px-2.5 py-0.5 rounded-full font-label text-label-md">Live Listing</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-md text-light-on-surface">Charger Name</span><input type="text" value="Indiranagar 100ft Rd Driveway" class="bg-light-surface-container-low border border-border-subtle rounded-DEFAULT px-3 py-2 text-body-md text-light-on-surface"></label>
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-md text-light-on-surface">Neighbourhood &amp; Pin</span><input type="text" value="Indiranagar, Bengaluru 560038" class="bg-light-surface-container-low border border-border-subtle rounded-DEFAULT px-3 py-2 text-body-md text-light-on-surface"></label>
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-md text-light-on-surface">Connector Type</span><select class="bg-light-surface-container-low border border-border-subtle rounded-DEFAULT px-3 py-2 text-body-md text-light-on-surface"><option selected>Type 2 (AC Wallbox)</option><option>CCS2 (DC)</option></select></label>
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-md text-light-on-surface">Power Rating (kW)</span><input type="text" value="7.4 kW" class="bg-light-surface-container-low border border-border-subtle rounded-DEFAULT px-3 py-2 text-body-md text-light-on-surface tabular-nums"></label>
+          </div>
+          <label class="flex flex-col gap-1.5"><span class="font-label text-label-md text-light-on-surface">Parking Access Rules</span><input type="text" value="Covered driveway Bay B2. Smart lock PIN sent 15 mins before slot." class="bg-light-surface-container-low border border-border-subtle rounded-DEFAULT px-3 py-2 text-body-md text-light-on-surface"></label>
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-light-on-surface">Charger &amp; Bay Photos</span>
+            <div class="grid grid-cols-3 gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrApPEXbMMWe3U6PGChwZr7cjQWmNrzWzXoDf8JAm4C8X9DeIolIfWEpCKPNmHqAXNXe8FFPvMKgw2d7udvxWyJ_GGpYhzJ6cU8_uRnSrCua1oYwu5d-HiBSDGd_h4tRP9NiTX-8pbbF1xwpnR-TdW1BmHvXfrTFnwSl66aLdc1IGPjfwqfFPu6CMhULGYhLL7Z_6LDQg718iPqWdNiPIfjgazJoFoCgNirsftlovEswmPSwkYBe1gcuNGtL77V8" alt="Driveway charger photo" class="h-24 w-full object-cover rounded-DEFAULT border border-border-subtle" data-stitch-original-src="373ddb42cf9d2739===../../images/charger_indiranagar.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDFiyIyuYA86URzKSA-4wtM1oW_vmG8WhM8A-PiSUsWudkiZtbjaBvOVni-SkTDWxhsBVXIwZ1iuLjU-XZtitfOaMWUDvmNb5reeuTlu8TJscx_xmQ_CTjf8Fp-mXo8DjZMGf7uhujQoQFADZpw_ktHk9fiFj7DPFp9kb8y8m_3oZ53X-F7FThB_iLon0KUDLxFQeRCqpqlyfkRkRupKrBJuDdSQwL2HOhcMPL0ZQbzE2zyzC52Z4Lu20_qkt8" alt="Bay signage photo" class="h-24 w-full object-cover rounded-DEFAULT border border-border-subtle" data-stitch-original-src="505e0e703c8927d3===../../images/charger_koramangala.jpg">
+              <button type="button" onclick="showToast(&#39;Photo picker opened&#39;)" class="h-24 rounded-DEFAULT border-2 border-dashed border-border-subtle hover:border-ocean flex flex-col items-center justify-center gap-1 text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_a_photo</span>
+                <span class="font-label text-label-sm">Add Photo</span>
+              </button>
+            </div>
+          </div>
+          <div class="flex flex-col gap-3 pt-3 border-t border-border-subtle">
+            <div class="flex items-center justify-between"><span class="font-title text-title-md text-light-on-surface">Weekly Availability Slot Builder</span><span class="text-body-sm text-light-on-surface-variant">Click to toggle Open vs Blocked</span></div>
+            <div class="grid grid-cols-3 sm:grid-cols-7 gap-2 text-center">
+              <button type="button" class="slot-toggle p-2 rounded-DEFAULT border border-light-primary bg-emerald-container text-on-emerald-container flex flex-col gap-0.5"><span class="font-label text-label-md">Mon</span><span class="font-mono text-label-sm">10–4 PM</span><span class="font-label text-label-sm">Open</span></button>
+              <button type="button" class="slot-toggle p-2 rounded-DEFAULT border border-light-primary bg-emerald-container text-on-emerald-container flex flex-col gap-0.5"><span class="font-label text-label-md">Tue</span><span class="font-mono text-label-sm">10–4 PM</span><span class="font-label text-label-sm">Open</span></button>
+              <button type="button" class="slot-toggle p-2 rounded-DEFAULT border border-light-primary bg-emerald-container text-on-emerald-container flex flex-col gap-0.5"><span class="font-label text-label-md">Wed</span><span class="font-mono text-label-sm">10–4 PM</span><span class="font-label text-label-sm">Open</span></button>
+              <button type="button" class="slot-toggle p-2 rounded-DEFAULT border border-border-subtle bg-light-surface-container text-light-on-surface-variant flex flex-col gap-0.5"><span class="font-label text-label-md">Thu</span><span class="font-mono text-label-sm">All Day</span><span class="font-label text-label-sm">Blocked</span></button>
+              <button type="button" class="slot-toggle p-2 rounded-DEFAULT border border-light-primary bg-emerald-container text-on-emerald-container flex flex-col gap-0.5"><span class="font-label text-label-md">Fri</span><span class="font-mono text-label-sm">6–10 PM</span><span class="font-label text-label-sm">Open</span></button>
+              <button type="button" class="slot-toggle p-2 rounded-DEFAULT border border-light-primary bg-emerald-container text-on-emerald-container flex flex-col gap-0.5"><span class="font-label text-label-md">Sat</span><span class="font-mono text-label-sm">12–8 PM</span><span class="font-label text-label-sm">Open</span></button>
+              <button type="button" class="slot-toggle p-2 rounded-DEFAULT border border-border-subtle bg-light-surface-container text-light-on-surface-variant flex flex-col gap-0.5"><span class="font-label text-label-md">Sun</span><span class="font-mono text-label-sm">All Day</span><span class="font-label text-label-sm">Blocked</span></button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-5 bg-light-surface border border-border-subtle rounded-md p-6 shadow-sm flex flex-col gap-5 sticky top-24">
+          <div class="flex items-start justify-between gap-2 pb-3 border-b border-border-subtle">
+            <div><h2 class="font-headline text-headline-md text-light-on-surface">Smart Pricing Studio</h2><p class="text-body-sm text-light-on-surface-variant">Dynamic ₹/kWh guidance for Indiranagar</p></div>
+            <span class="bg-light-surface-container text-light-on-surface-variant border border-border-subtle px-2.5 py-1 rounded-full font-label text-label-md">AI Suggested</span>
+          </div>
+          <div class="bg-light-surface-container-low border border-border-subtle rounded-DEFAULT p-4 flex items-center justify-between">
+            <div><span class="font-label text-label-md text-light-on-surface-variant block">Recommended Rate</span><span id="recRate" class="font-display text-display-lg text-light-on-surface tabular-nums">₹18/kWh</span></div>
+            <span class="font-label text-label-md text-on-emerald-container bg-emerald-container px-3 py-1 rounded-full">+12% est. earnings</span>
+          </div>
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between bg-light-surface-container-low border border-border-subtle rounded-DEFAULT p-3.5">
+              <div><span class="font-label text-label-md text-light-on-surface block">Evening Peak-Hour Boost (6–9 PM)</span><span class="text-body-sm text-light-on-surface-variant">Adds +₹2/kWh during commute demand</span></div>
+              <input id="peakToggle" type="checkbox" checked class="w-5 h-5 rounded-sm text-light-primary focus:ring-emerald border-border-subtle" onchange="updateRate()">
+            </div>
+            <label class="flex flex-col gap-1.5"><div class="flex items-center justify-between"><span class="font-label text-label-md text-light-on-surface">Local Neighbourhood Demand</span><span class="font-mono text-mono-md text-light-secondary">High (88%)</span></div><input id="demandSlider" type="range" min="1" max="10" value="8" oninput="updateRate()" class="w-full accent-ocean"></label>
+            <label class="flex flex-col gap-1.5"><div class="flex items-center justify-between"><span class="font-label text-label-md text-light-on-surface">Nearby Supply Density</span><span class="font-mono text-mono-md text-light-secondary">3 chargers / km²</span></div><input id="supplySlider" type="range" min="1" max="10" value="4" oninput="updateRate()" class="w-full accent-ocean"></label>
+            <label class="flex flex-col gap-1.5"><div class="flex items-center justify-between"><span class="font-label text-label-md text-light-on-surface">Charger Capacity (kW)</span><span class="font-mono text-mono-md text-light-secondary">7.4 kW</span></div><input id="kwSlider" type="range" min="3" max="30" value="7" oninput="updateRate()" class="w-full accent-ocean"></label>
+            <label class="flex flex-col gap-1.5 pt-2 border-t border-border-subtle"><span class="font-label text-label-md text-light-on-surface">Owner Minimum Acceptable Price Floor (₹/kWh)</span><input id="floorInput" type="number" value="14" min="10" max="30" onchange="updateRate()" class="bg-light-surface-container-low border border-border-subtle rounded-DEFAULT px-3.5 py-2 font-mono text-mono-md text-light-on-surface tabular-nums"></label>
+          </div>
+          <button type="button" onclick="applyOwnerRate()" class="w-full inline-flex items-center justify-center gap-2 bg-light-primary hover:bg-emerald text-light-on-primary px-5 py-3 rounded-DEFAULT font-label text-label-lg">
+            <span id="applyRateBtn">Apply Rate (₹18/kWh)</span>
+          </button>
+          <details class="border-t border-border-subtle pt-3 text-body-sm text-light-on-surface-variant">
+            <summary class="font-label text-label-md text-light-on-surface cursor-pointer select-none">How recommended rate is calculated</summary>
+            <p class="mt-2">Combines BESCOM domestic slab baseline (₹8.20/kWh) + local demand index + peak-hour multiplier, clamped above your price floor.</p>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 5: TRUST & SAFETY -->
+    <section data-view="trust" class="hidden flex-1 max-w-[1280px] w-full mx-auto px-4 lg:px-6 py-8 flex flex-col gap-8">
+      <div>
+        <h1 class="font-headline text-headline-lg text-light-on-surface">Trust, Safety &amp; Fraud Risk Console</h1>
+        <p class="text-body-md text-light-on-surface-variant">Verification checks, Bayesian session risk scoring, and human-led dispute resolution.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-5 bg-light-surface border border-border-subtle rounded-md p-6 shadow-sm flex flex-col gap-4">
+          <div class="flex items-center justify-between pb-3 border-b border-border-subtle"><h2 class="font-headline text-headline-md text-light-on-surface">Account &amp; Listing Verification</h2><span class="bg-emerald-container text-on-emerald-container px-2.5 py-0.5 rounded-full font-label text-label-md">4 / 4 Complete</span></div>
+          <ul class="flex flex-col gap-3">
+            <li class="flex items-center justify-between p-3.5 rounded-DEFAULT bg-light-surface-container-low border border-border-subtle"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span><div><p class="font-label text-label-lg text-light-on-surface">Phone / Email Verified</p><p class="text-body-sm text-light-on-surface-variant">+91 98450 •••21 · OTP &amp; DKIM confirmed</p></div></div><span class="font-label text-label-md text-on-emerald-container">Verified</span></li>
+            <li class="flex items-center justify-between p-3.5 rounded-DEFAULT bg-light-surface-container-low border border-border-subtle"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span><div><p class="font-label text-label-lg text-light-on-surface">Payment Verified</p><p class="text-body-sm text-light-on-surface-variant">UPI Autopay &amp; penny-drop bank check</p></div></div><span class="font-label text-label-md text-on-emerald-container">Verified</span></li>
+            <li class="flex items-center justify-between p-3.5 rounded-DEFAULT bg-light-surface-container-low border border-border-subtle"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span><div><p class="font-label text-label-lg text-light-on-surface">Host Site Verified</p><p class="text-body-sm text-light-on-surface-variant">GPS-tagged meter &amp; earthing check</p></div></div><span class="font-label text-label-md text-on-emerald-container">Verified</span></li>
+            <li class="flex items-center justify-between p-3.5 rounded-DEFAULT bg-light-surface-container-low border border-border-subtle"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px] text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span><div><p class="font-label text-label-lg text-light-on-surface">Emergency Contact Added</p><p class="text-body-sm text-light-on-surface-variant">24×7 escalation &amp; RWA desk linked</p></div></div><span class="font-label text-label-md text-on-emerald-container">Verified</span></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-7 bg-light-surface border border-border-subtle rounded-md p-6 shadow-sm flex flex-col justify-between gap-5">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2"><h2 class="font-headline text-headline-md text-light-on-surface">Bayesian Risk &amp; Review Inspector</h2><span id="riskPill" class="bg-emerald-container text-on-emerald-container px-3 py-1 rounded-full font-mono text-mono-md tabular-nums">Low Risk: 12%</span></div>
+            <div class="bg-ocean-container border border-ocean/30 rounded-DEFAULT p-3.5 flex items-center gap-3"><span class="material-symbols-outlined text-[20px] text-on-ocean-container shrink-0">info</span><p class="font-label text-label-md text-on-ocean-container">Flags sessions for human review — never auto-accuses users</p></div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-5 flex flex-col items-center justify-center bg-light-surface-container-low border border-border-subtle rounded-DEFAULT p-5">
+              <div class="relative w-36 h-24 overflow-hidden flex items-end justify-center">
+                <svg viewBox="0 0 160 90" class="w-full h-full">
+                  <path d="M 16 80 A 64 64 0 0 1 144 80" stroke="#E2E8F0" stroke-width="14" stroke-linecap="round" fill="none"></path>
+                  <path id="riskArc" d="M 16 80 A 64 64 0 0 1 144 80" stroke="#059669" stroke-width="14" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="177" fill="none"></path>
+                </svg>
+                <span id="riskPct" class="absolute bottom-1 font-display text-headline-lg text-light-on-surface tabular-nums">12%</span>
+              </div>
+              <span id="riskLabel" class="font-label text-label-md text-on-emerald-container mt-2">Low Risk · Auto-Cleared</span>
+            </div>
+
+            <div class="md:col-span-7 flex flex-col gap-2.5">
+              <label class="flex items-center justify-between p-3 rounded-DEFAULT border border-border-subtle hover:bg-light-surface-container-low cursor-pointer"><span class="font-label text-label-md text-light-on-surface">New Account (&lt; 7 days)</span><input type="checkbox" data-weight="18" class="risk-toggle w-4 h-4 rounded-sm text-ocean focus:ring-ocean border-border-subtle"></label>
+              <label class="flex items-center justify-between p-3 rounded-DEFAULT border border-border-subtle hover:bg-light-surface-container-low cursor-pointer"><span class="font-label text-label-md text-light-on-surface">Device Change Detected</span><input type="checkbox" data-weight="14" class="risk-toggle w-4 h-4 rounded-sm text-ocean focus:ring-ocean border-border-subtle"></label>
+              <label class="flex items-center justify-between p-3 rounded-DEFAULT border border-border-subtle hover:bg-light-surface-container-low cursor-pointer"><span class="font-label text-label-md text-light-on-surface">Payment Method Mismatch</span><input type="checkbox" data-weight="28" class="risk-toggle w-4 h-4 rounded-sm text-ocean focus:ring-ocean border-border-subtle"></label>
+              <label class="flex items-center justify-between p-3 rounded-DEFAULT border border-border-subtle hover:bg-light-surface-container-low cursor-pointer"><span class="font-label text-label-md text-light-on-surface">Repeated Failed Bookings</span><input type="checkbox" data-weight="22" class="risk-toggle w-4 h-4 rounded-sm text-ocean focus:ring-ocean border-border-subtle"></label>
+            </div>
+          </div>
+
+          <details class="border-t border-border-subtle pt-3 text-body-sm text-light-on-surface-variant">
+            <summary class="font-label text-label-md text-light-on-surface cursor-pointer select-none">Bayesian prior &amp; signal weights</summary>
+            <p class="mt-2">Baseline prior P(flag) = 0.12. Posterior updates combine account tenure (+0.18), device fingerprint (+0.14), UPI mismatch (+0.28), and failed retries (+0.22) for human ops triage.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="bg-light-surface border border-border-subtle rounded-md shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-border-subtle flex items-center justify-between">
+          <div><h2 class="font-headline text-headline-md text-light-on-surface">Active Disputes &amp; Incident Resolution</h2><p class="text-body-sm text-light-on-surface-variant">Human ops queue for gate access delays, meter discrepancies, and bay overstays.</p></div>
+          <span class="font-label text-label-md text-light-on-surface-variant">3 active cases</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-border-subtle">
+              <tr><th class="px-5 py-3 font-label text-label-md text-light-on-surface-variant">Case ID</th><th class="px-5 py-3 font-label text-label-md text-light-on-surface-variant">Session &amp; Neighbourhood</th><th class="px-5 py-3 font-label text-label-md text-light-on-surface-variant">Issue Summary</th><th class="px-5 py-3 font-label text-label-md text-light-on-surface-variant">Status</th><th class="px-5 py-3 font-label text-label-md text-light-on-surface-variant text-right">Action</th></tr>
+            </thead>
+            <tbody class="divide-y divide-border-subtle">
+              <tr class="hover:bg-light-surface-container-low"><td class="px-5 py-3.5 font-mono text-mono-md text-light-on-surface">INC-2049</td><td class="px-5 py-3.5 text-body-md text-light-on-surface">CS-BLR-8812 · Koramangala 4th Block</td><td class="px-5 py-3.5 text-body-md text-light-on-surface-variant">Gate security delayed entry by 12 mins</td><td class="px-5 py-3.5"><span class="bg-amber-container text-on-amber-container px-2.5 py-0.5 rounded-full font-label text-label-md">Open Review</span></td><td class="px-5 py-3.5 text-right"><button type="button" onclick="showToast(&#39;Opened INC-2049 timeline&#39;)" class="px-3 py-1.5 rounded-DEFAULT border border-border-subtle hover:bg-light-surface-container font-label text-label-md text-light-on-surface">Inspect</button></td></tr>
+              <tr class="hover:bg-light-surface-container-low"><td class="px-5 py-3.5 font-mono text-mono-md text-light-on-surface">INC-2044</td><td class="px-5 py-3.5 text-body-md text-light-on-surface">CS-BLR-8790 · Whitefield ITPL</td><td class="px-5 py-3.5 text-body-md text-light-on-surface-variant">Driver overstayed slot by 25 mins</td><td id="inc2044Status" class="px-5 py-3.5"><span class="bg-light-error-container text-light-on-error-container px-2.5 py-0.5 rounded-full font-label text-label-md">Escalated</span></td><td class="px-5 py-3.5 text-right"><button id="inc2044Btn" type="button" onclick="resolveCase()" class="px-3 py-1.5 rounded-DEFAULT bg-light-secondary text-light-on-secondary font-label text-label-md">Resolve</button></td></tr>
+              <tr class="hover:bg-light-surface-container-low"><td class="px-5 py-3.5 font-mono text-mono-md text-light-on-surface">INC-2038</td><td class="px-5 py-3.5 text-body-md text-light-on-surface">CS-BLR-8745 · HSR Layout Sector 2</td><td class="px-5 py-3.5 text-body-md text-light-on-surface-variant">kWh meter sync mismatch (0.4 kWh)</td><td class="px-5 py-3.5"><span class="bg-emerald-container text-on-emerald-container px-2.5 py-0.5 rounded-full font-label text-label-md">Resolved ✓</span></td><td class="px-5 py-3.5 text-right"><button type="button" onclick="showToast(&#39;Audit log exported&#39;)" class="px-3 py-1.5 rounded-DEFAULT border border-border-subtle hover:bg-light-surface-container font-label text-label-md text-light-on-surface-variant">View Log</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: PAYMENTS, ANALYTICS & ROADMAP -->
+    <section data-view="payments" class="hidden flex-1 max-w-[1280px] w-full mx-auto px-4 lg:px-6 py-8 flex flex-col gap-8">
+      <div>
+        <h1 class="font-headline text-headline-lg text-light-on-surface">Financial Settlement, Marketplace Analytics &amp; Roadmap</h1>
+        <p class="text-body-md text-light-on-surface-variant">Real-time UPI/card reconciliation, Bengaluru supply-demand balance, and platform evolution.</p>
+      </div>
+
+      <div class="bg-light-surface border border-border-subtle rounded-md shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-border-subtle flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface">Session Settlement &amp; Ledger</h2>
+          <span class="font-mono text-mono-md text-light-primary">100% Reconciled Today</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-border-subtle">
+              <tr><th class="px-5 py-3 font-label text-label-md text-light-on-surface-variant">Booking ID</th><th class="px-5 py-3 font-label text-label-md text-light-on-surface-variant">Driver Payment (₹)</th><th class="px-5 py-3 font-label text-label-md text-light-on-surface-variant">Platform Fee &amp; GST (₹)</th><th class="px-5 py-3 font-label text-label-md text-light-on-surface-variant">Owner Net Payout (₹)</th><th class="px-5 py-3 font-label text-label-md text-light-on-surface-variant">Payment Method</th><th class="px-5 py-3 font-label text-label-md text-light-on-surface-variant">Status</th></tr>
+            </thead>
+            <tbody id="ledgerBody" class="divide-y divide-border-subtle tabular-nums">
+              <tr class="hover:bg-light-surface-container-low"><td class="px-5 py-3.5 font-mono text-mono-md text-light-on-surface">CS-BLR-8841</td><td class="px-5 py-3.5 text-body-md text-light-on-surface">₹254.80</td><td class="px-5 py-3.5 text-body-md text-light-on-surface-variant">₹21.24</td><td class="px-5 py-3.5 font-label text-label-lg text-light-primary">₹233.56</td><td class="px-5 py-3.5 text-body-md text-light-on-surface">UPI Autopay (GPay)</td><td class="px-5 py-3.5"><span class="bg-emerald-container text-on-emerald-container px-2.5 py-0.5 rounded-full font-label text-label-md">Reconciled ✓</span></td></tr>
+              <tr class="hover:bg-light-surface-container-low"><td class="px-5 py-3.5 font-mono text-mono-md text-light-on-surface">CS-BLR-8837</td><td class="px-5 py-3.5 text-body-md text-light-on-surface">₹412.00</td><td class="px-5 py-3.5 text-body-md text-light-on-surface-variant">₹34.30</td><td class="px-5 py-3.5 font-label text-label-lg text-light-primary">₹377.70</td><td class="px-5 py-3.5 text-body-md text-light-on-surface">PhonePe UPI</td><td class="px-5 py-3.5"><span class="bg-emerald-container text-on-emerald-container px-2.5 py-0.5 rounded-full font-label text-label-md">Reconciled ✓</span></td></tr>
+              <tr class="hover:bg-light-surface-container-low"><td class="px-5 py-3.5 font-mono text-mono-md text-light-on-surface">CS-BLR-8829</td><td class="px-5 py-3.5 text-body-md text-light-on-surface">₹198.40</td><td class="px-5 py-3.5 text-body-md text-light-on-surface-variant">₹16.50</td><td class="px-5 py-3.5 font-label text-label-lg text-light-primary">₹181.90</td><td class="px-5 py-3.5 text-body-md text-light-on-surface">HDFC RuPay Card</td><td class="px-5 py-3.5"><span class="bg-emerald-container text-on-emerald-container px-2.5 py-0.5 rounded-full font-label text-label-md">Reconciled ✓</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="px-6 py-3 border-t border-border-subtle bg-light-surface-container-low text-body-sm text-light-on-surface-variant">
+          <summary class="font-label text-label-md text-light-on-surface cursor-pointer select-none">Fee &amp; GST reconciliation formula</summary>
+          <p class="mt-1.5">Platform fee is 7% of energy subtotal + 18% GST on platform fee only. Net owner payout settles via IMPS/UPI within 2 hours of session completion.</p>
+        </details>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-5 bg-light-surface border border-border-subtle rounded-md p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between"><h2 class="font-title text-title-md text-light-on-surface">Supply vs. Demand (kWh)</h2><div class="flex items-center gap-3 text-label-sm"><span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald"></span>Available</span><span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-ocean"></span>Search Demand</span></div></div>
+          <div class="flex flex-col gap-3.5">
+            <div class="flex flex-col gap-1"><div class="flex justify-between text-label-md"><span>Indiranagar</span><span class="font-mono text-light-on-surface-variant tabular-nums">420 / 480 kWh</span></div><div class="flex flex-col gap-1"><div class="h-2.5 rounded-full bg-emerald w-[78%]"></div><div class="h-2.5 rounded-full bg-ocean w-[90%]"></div></div></div>
+            <div class="flex flex-col gap-1"><div class="flex justify-between text-label-md"><span>Koramangala</span><span class="font-mono text-light-on-surface-variant tabular-nums">390 / 410 kWh</span></div><div class="flex flex-col gap-1"><div class="h-2.5 rounded-full bg-emerald w-[72%]"></div><div class="h-2.5 rounded-full bg-ocean w-[76%]"></div></div></div>
+            <div class="flex flex-col gap-1"><div class="flex justify-between text-label-md"><span>HSR Layout</span><span class="font-mono text-light-on-surface-variant tabular-nums">310 / 285 kWh</span></div><div class="flex flex-col gap-1"><div class="h-2.5 rounded-full bg-emerald w-[62%]"></div><div class="h-2.5 rounded-full bg-ocean w-[56%]"></div></div></div>
+            <div class="flex flex-col gap-1"><div class="flex justify-between text-label-md"><span>Whitefield</span><span class="font-mono text-light-on-surface-variant tabular-nums">510 / 540 kWh</span></div><div class="flex flex-col gap-1"><div class="h-2.5 rounded-full bg-emerald w-[88%]"></div><div class="h-2.5 rounded-full bg-ocean w-[95%]"></div></div></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-light-surface border border-border-subtle rounded-md p-6 shadow-sm flex flex-col justify-between gap-4">
+          <h2 class="font-title text-title-md text-light-on-surface">6-Stage Booking Funnel</h2>
+          <div class="flex flex-col gap-2.5 tabular-nums">
+            <div class="flex items-center justify-between text-body-sm"><span>1. Browsing</span><span class="font-mono text-mono-md">12,400 (100%)</span></div><div class="h-2 rounded-full bg-ocean w-full"></div>
+            <div class="flex items-center justify-between text-body-sm"><span>2. Started</span><span class="font-mono text-mono-md">6,820 (55%)</span></div><div class="h-2 rounded-full bg-ocean w-[55%]"></div>
+            <div class="flex items-center justify-between text-body-sm"><span>3. Booked</span><span class="font-mono text-mono-md">3,940 (32%)</span></div><div class="h-2 rounded-full bg-electric w-[32%]"></div>
+            <div class="flex items-center justify-between text-body-sm"><span>4. Charging</span><span class="font-mono text-mono-md">3,740 (30%)</span></div><div class="h-2 rounded-full bg-emerald w-[30%]"></div>
+            <div class="flex items-center justify-between text-body-sm"><span>5. Completed</span><span class="font-mono text-mono-md text-light-primary">3,610 (29%)</span></div><div class="h-2 rounded-full bg-light-primary w-[29%]"></div>
+            <div class="flex items-center justify-between text-body-sm"><span>6. Cancelled</span><span class="font-mono text-mono-md text-light-error">130 (1.0%)</span></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-4 justify-between">
+          <article class="bg-light-surface border border-border-subtle rounded-md p-5 shadow-sm flex items-center justify-between"><div><span class="font-label text-label-md text-light-on-surface-variant block">Search Latency</span><span class="font-headline text-headline-lg text-light-secondary tabular-nums">85ms</span></div><span class="bg-light-surface-container text-light-on-surface-variant px-2.5 py-0.5 rounded-full font-label text-label-sm">P95 Fast</span></article>
+          <article class="bg-light-surface border border-border-subtle rounded-md p-5 shadow-sm flex items-center justify-between"><div><span class="font-label text-label-md text-light-on-surface-variant block">Charger Uptime</span><span class="font-headline text-headline-lg text-light-primary tabular-nums">99.2%</span></div><span class="bg-emerald-container text-on-emerald-container px-2.5 py-0.5 rounded-full font-label text-label-sm">Healthy</span></article>
+          <article class="bg-light-surface border border-border-subtle rounded-md p-5 shadow-sm flex items-center justify-between"><div><span class="font-label text-label-md text-light-on-surface-variant block">Booking Success</span><span class="font-headline text-headline-lg text-light-on-surface tabular-nums">94.8%</span></div><span class="bg-light-surface-container text-light-on-surface-variant px-2.5 py-0.5 rounded-full font-label text-label-sm">+1.4% WoW</span></article>
+        </div>
+      </div>
+
+      <div id="roadmapSection" class="flex flex-col gap-4">
+        <div class="bg-light-surface border border-border-subtle rounded-md p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div><span class="font-label text-label-md text-light-secondary uppercase tracking-wide">Product Roadmap</span><h2 class="font-headline text-headline-md text-light-on-surface">More charging access. Less idle infrastructure.</h2></div>
+          <span class="bg-light-surface-container text-light-on-surface-variant border border-border-subtle px-3 py-1 rounded-full font-label text-label-md self-start sm:self-auto">Bengaluru Rollout 2026</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <article class="bg-light-surface border border-border-subtle rounded-md p-5 shadow-sm flex flex-col justify-between gap-3"><div><div class="flex items-center justify-between mb-2"><span class="font-mono text-mono-md text-light-primary">Phase 1</span><span class="bg-emerald-container text-on-emerald-container px-2 py-0.5 rounded-full font-label text-label-sm">Shipped</span></div><h3 class="font-title text-title-md text-light-on-surface">MVP Marketplace</h3><p class="text-body-sm text-light-on-surface-variant mt-1">Owner slot calendar, Type 2 / CCS2 search, and instant UPI settlement.</p></div></article>
+          <article class="bg-light-surface border border-ocean rounded-md p-5 shadow-sm flex flex-col justify-between gap-3"><div><div class="flex items-center justify-between mb-2"><span class="font-mono text-mono-md text-light-secondary">Phase 2</span><span class="bg-ocean-container text-on-ocean-container px-2 py-0.5 rounded-full font-label text-label-sm">Active</span></div><h3 class="font-title text-title-md text-light-on-surface">Trust &amp; Safety</h3><p class="text-body-sm text-light-on-surface-variant mt-1">Site verification, Bayesian risk flags, and two-way driver-host reviews.</p></div></article>
+          <article class="bg-light-surface border border-border-subtle rounded-md p-5 shadow-sm flex flex-col justify-between gap-3"><div><div class="flex items-center justify-between mb-2"><span class="font-mono text-mono-md text-light-on-surface-variant">Phase 3</span><span class="bg-light-surface-container text-light-on-surface-variant px-2 py-0.5 rounded-full font-label text-label-sm">Q3 Planned</span></div><h3 class="font-title text-title-md text-light-on-surface">Intelligence</h3><p class="text-body-sm text-light-on-surface-variant mt-1">Dynamic ₹/kWh rate studio, BESCOM off-peak sync, and smart match weights.</p></div></article>
+          <article class="bg-light-surface border border-border-subtle rounded-md p-5 shadow-sm flex flex-col justify-between gap-3"><div><div class="flex items-center justify-between mb-2"><span class="font-mono text-mono-md text-light-on-surface-variant">Phase 4</span><span class="bg-light-surface-container text-light-on-surface-variant px-2 py-0.5 rounded-full font-label text-label-sm">Q4 Horizon</span></div><h3 class="font-title text-title-md text-light-on-surface">Scale &amp; RWA Fleets</h3><p class="text-body-sm text-light-on-surface-variant mt-1">Multi-bay apartment RWA billing and automated OCPP 2.0.1 hardware bridge.</p></div></article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script data-stitch-original-script="373ddb42cf9d2739===../../images/charger_indiranagar.jpg|||505e0e703c8927d3===../../images/charger_koramangala.jpg|||02a1afbd2c2d20b3===../../images/charger_hsr.jpg|||87a9da1284b2d67e===../../images/charger_whitefield.jpg">
+    var chargers = [
+      {
+        title: 'Indiranagar 100ft Rd Driveway',
+        neighbourhood: 'Indiranagar',
+        distance: '0.8 km',
+        access: 'Covered Driveway',
+        address: '12th Main, HAL 2nd Stage, Indiranagar · 0.8 km away',
+        kw: 7.4,
+        connector: 'Type 2',
+        price: 16,
+        rating: '4.9',
+        match: 96,
+        host: 'Ananya R. · 4.9★',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrApPEXbMMWe3U6PGChwZr7cjQWmNrzWzXoDf8JAm4C8X9DeIolIfWEpCKPNmHqAXNXe8FFPvMKgw2d7udvxWyJ_GGpYhzJ6cU8_uRnSrCua1oYwu5d-HiBSDGd_h4tRP9NiTX-8pbbF1xwpnR-TdW1BmHvXfrTFnwSl66aLdc1IGPjfwqfFPu6CMhULGYhLL7Z_6LDQg718iPqWdNiPIfjgazJoFoCgNirsftlovEswmPSwkYBe1gcuNGtL77V8'
+      },
+      {
+        title: 'Koramangala 4th Block Stilt Bay',
+        neighbourhood: 'Koramangala',
+        distance: '2.1 km',
+        access: 'Gated Apartment',
+        address: '80ft Road, Koramangala 4th Block · 2.1 km away',
+        kw: 22,
+        connector: 'Type 2',
+        price: 18,
+        rating: '4.8',
+        match: 92,
+        host: 'Vikram S. · 4.8★',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDFiyIyuYA86URzKSA-4wtM1oW_vmG8WhM8A-PiSUsWudkiZtbjaBvOVni-SkTDWxhsBVXIwZ1iuLjU-XZtitfOaMWUDvmNb5reeuTlu8TJscx_xmQ_CTjf8Fp-mXo8DjZMGf7uhujQoQFADZpw_ktHk9fiFj7DPFp9kb8y8m_3oZ53X-F7FThB_iLon0KUDLxFQeRCqpqlyfkRkRupKrBJuDdSQwL2HOhcMPL0ZQbzE2zyzC52Z4Lu20_qkt8'
+      },
+      {
+        title: 'HSR Sector 2 Villa Porch',
+        neighbourhood: 'HSR Layout',
+        distance: '3.4 km',
+        access: 'Open Porch',
+        address: '19th Main, HSR Sector 2 · 3.4 km away',
+        kw: 7.4,
+        connector: 'Type 2',
+        price: 15,
+        rating: '4.7',
+        match: 88,
+        host: 'Meera K. · 4.7★',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDcxZb5qltUwrOyAXZs6Si5NdQ6Bqfclw771doh4fpVpVrd0kvHUWh4skdG3gVgwxT4_evXP57HpsI2xYYApIjReigJHFKbSqdS7NEeXmlfJBMBxxcFZubWWu8OAm2_5Xh2BTdSGRwL01lRLH5YcwEX8gCSLc1dLDUJPCkSSkGZC8dMoixgEpYn6WTLCcNwzJghPyd6mZE-YH0HKY6_A1QrOgMd7TULJlBZUIAzQIVCGnFLRVf5'
+      },
+      {
+        title: 'Whitefield Palm Meadows Hub',
+        neighbourhood: 'Whitefield',
+        distance: '4.8 km',
+        access: 'Community Bay',
+        address: 'ITPL Main Rd, Whitefield · 4.8 km away',
+        kw: 30,
+        connector: 'CCS2',
+        price: 20,
+        rating: '4.9',
+        match: 84,
+        host: 'Arjun N. · 4.9★',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCvjCdRQiyB4NiOuwO495v6oZ9C_6S2yyNNhJXh36opm3RGJPuAh0Z6G1w2HxmSSBWrpwaJ7XX0Wbe2o0cMBdpZP_lj_JC5Ztl795w_5wvR_ILx4A8KFicYbHDflJxkn1v3uCwg73hCYBSC_IUDOuyxG4l15ZiggFTINykUbL5O0h4tLi4Bc7PbgJhn6JMpLGHpF9QYe7tl48lJirMPaayl2T1edNzJTS8hM6VQQO1dbaTZUd9XZpjqBRpgF_o'
+      }
+    ];
+
+    var selectedPinIdx = 0;
+    var activeCharger = chargers[0];
+    var selectedHours = 2;
+    var chargingActive = true;
+    var sessionSeconds = 4725; // 01:18:45
+    var sessionKwh = 14.2;
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(function () { t.classList.add('hidden'); }, 3000);
+    }
+
+    function toggleNotifs() {
+      document.getElementById('notifMenu').classList.toggle('hidden');
+      document.getElementById('notifDot').classList.add('hidden');
+    }
+
+    function navigateTo(view, scrollId) {
+      document.querySelectorAll('[data-view]').forEach(function (el) {
+        el.classList.toggle('hidden', el.getAttribute('data-view') !== view);
+      });
+      document.querySelectorAll('.nav-tab').forEach(function (tab) {
+        var isCurrent = tab.getAttribute('data-nav') === (scrollId ? 'roadmap' : view);
+        tab.className = isCurrent
+          ? 'nav-tab px-3 py-1.5 rounded-DEFAULT bg-ocean-container text-on-ocean-container font-label text-label-md whitespace-nowrap'
+          : 'nav-tab px-3 py-1.5 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-md whitespace-nowrap';
+      });
+      if (scrollId) {
+        var target = document.getElementById(scrollId);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function switchRole(role) {
+      document.querySelectorAll('.role-btn').forEach(function (btn) {
+        var active = btn.getAttribute('data-role') === role;
+        btn.className = active
+          ? 'role-btn px-2.5 py-1 rounded-full bg-light-surface text-light-on-surface font-label text-label-md shadow-sm'
+          : 'role-btn px-2.5 py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md';
+      });
+      if (role === 'Driver') navigateTo('discover');
+      if (role === 'Owner') navigateTo('owner');
+      if (role === 'Ops') navigateTo('trust');
+    }
+
+    function renderChargers(list) {
+      var container = document.getElementById('chargerList');
+      var showMatch = document.getElementById('smartMatchToggle').checked;
+      container.innerHTML = '';
+      list.forEach(function (c, i) {
+        var origIdx = chargers.indexOf(c);
+        var isFeatured = origIdx === selectedPinIdx;
+        var card = document.createElement('article');
+        card.className = (isFeatured ? 'border-light-primary' : 'border-border-subtle hover:border-ocean') + ' bg-light-surface border rounded-md p-5 shadow-sm flex flex-col sm:flex-row gap-4 transition-colors duration-state-change';
+        card.innerHTML =
+          '<img src="' + c.img + '" alt="' + c.title + '" class="w-full sm:w-36 h-32 object-cover rounded-DEFAULT shrink-0">' +
+          '<div class="flex-1 flex flex-col justify-between gap-3">' +
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div>' +
+                '<h3 class="font-title text-label-lg text-light-on-surface">' + c.title + '</h3>' +
+                '<p class="text-body-sm text-light-on-surface-variant">' + c.distance + ' · ' + c.access + ' · ' + c.rating + '★</p>' +
+              '</div>' +
+              (showMatch ? '<span class="match-pill inline-flex items-center ' + (isFeatured ? 'bg-emerald-container text-on-emerald-container' : 'bg-light-surface-container text-light-on-surface-variant') + ' px-2.5 py-0.5 rounded-full font-label text-label-md tabular-nums shrink-0">' + c.match + '% Match</span>' : '') +
+            '</div>' +
+            '<div class="flex items-center justify-between gap-2 pt-2 border-t border-border-subtle">' +
+              '<div class="flex items-center gap-2">' +
+                '<span class="bg-ocean-container text-on-ocean-container px-2.5 py-0.5 rounded-DEFAULT font-mono text-mono-md">' + c.kw + ' kW · ' + c.connector + '</span>' +
+                '<span class="font-title text-title-md text-light-on-surface tabular-nums">₹' + c.price + '/kWh</span>' +
+              '</div>' +
+              '<button type="button" onclick="openCharger(' + origIdx + ')" class="' + (isFeatured ? 'bg-light-primary hover:bg-emerald text-light-on-primary' : 'bg-light-surface hover:bg-light-surface-container text-light-on-surface border border-border-subtle') + ' px-4 py-1.5 rounded-DEFAULT font-label text-label-md">' + (isFeatured ? 'Book Slot' : 'Select') + '</button>' +
+            '</div>' +
+          '</div>';
+        container.appendChild(card);
+      });
+      document.getElementById('mapOpenCount').textContent = list.length + ' slots open now';
+    }
+
+    function filterChargers() {
+      var conn = document.getElementById('filterConnector').value;
+      var minKw = parseFloat(document.getElementById('filterKw').value) || 0;
+      var maxPrice = parseFloat(document.getElementById('filterPrice').value) || 99;
+      var filtered = chargers.filter(function (c) {
+        return (conn === 'all' || c.connector === conn) && c.kw >= minKw && c.price <= maxPrice;
+      });
+      renderChargers(filtered);
+    }
+
+    function selectPin(idx) {
+      selectedPinIdx = idx;
+      var c = chargers[idx];
+      document.getElementById('mapCardTitle').textContent = c.title;
+      document.getElementById('mapCardMeta').textContent = c.distance + ' · Open 6:00 PM – 8:00 PM';
+      filterChargers();
+    }
+
+    function openCharger(idx) {
+      activeCharger = chargers[idx];
+      document.getElementById('detailBreadcrumb').textContent = activeCharger.title;
+      document.getElementById('detailImg').src = activeCharger.img;
+      document.getElementById('detailTitle').textContent = activeCharger.title;
+      document.getElementById('detailAddress').textContent = activeCharger.address;
+      document.getElementById('detailAccess').textContent = activeCharger.access;
+      document.getElementById('detailSpec').textContent = activeCharger.kw + ' kW ' + activeCharger.connector;
+      document.getElementById('detailRate').textContent = '₹' + activeCharger.price + '/kWh';
+      document.getElementById('detailHost').textContent = activeCharger.host;
+      document.getElementById('summaryRate').textContent = '₹' + activeCharger.price + '/kWh';
+      document.getElementById('summaryVehicle').textContent = 'Tata Nexon EV · ' + activeCharger.connector;
+      updateCheckoutSummary();
+      navigateTo('details');
+    }
+
+    function updateCheckoutSummary() {
+      var kwh = Math.min(activeCharger.kw * selectedHours, 30);
+      var energy = (kwh * activeCharger.price).toFixed(2);
+      var total = (kwh * activeCharger.price + 18).toFixed(2);
+      document.getElementById('summaryKwh').textContent = kwh.toFixed(1);
+      document.getElementById('summaryEnergy').textContent = '₹' + energy;
+      document.getElementById('summaryTotal').textContent = '₹' + total;
+      document.getElementById('payBtnText').textContent = 'Confirm & Pay ₹' + total;
+    }
+
+    function confirmBooking() {
+      document.getElementById('sessionChargerName').textContent = activeCharger.title;
+      document.getElementById('sessionTariff').textContent = '₹' + activeCharger.price + '/kWh';
+      toggleCharging(true);
+      navigateTo('session');
+      showToast('Booking confirmed! Smart Lock PIN #4829 unlocked.');
+    }
+
+    function toggleCharging(active) {
+      chargingActive = active;
+      var badge = document.getElementById('sessionStatusBadge');
+      if (active) {
+        badge.className = 'inline-flex items-center gap-2 self-start bg-emerald-container text-on-emerald-container px-3 py-1.5 rounded-full font-label text-label-md';
+        badge.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-emerald-bright"></span><span>Charging Active · ' + activeCharger.kw + ' kW</span>';
+        document.getElementById('sessionKw').textContent = activeCharger.kw + ' kW';
+        showToast('Charging session active');
+      } else {
+        badge.className = 'inline-flex items-center gap-2 self-start bg-amber-container text-on-amber-container px-3 py-1.5 rounded-full font-label text-label-md';
+        badge.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-amber"></span><span>Session Paused</span>';
+        document.getElementById('sessionKw').textContent = '0.0 kW';
+        showToast('Charging paused');
+      }
+    }
+
+    function completeSession() {
+      var ledger = document.getElementById('ledgerBody');
+      var cost = (sessionKwh * activeCharger.price + 18).toFixed(2);
+      var fee = (sessionKwh * activeCharger.price * 0.0826).toFixed(2);
+      var payout = (parseFloat(cost) - parseFloat(fee)).toFixed(2);
+      var row = document.createElement('tr');
+      row.className = 'bg-emerald-container/30';
+      row.innerHTML =
+        '<td class="px-5 py-3.5 font-mono text-mono-md text-light-on-surface">CS-BLR-8852</td>' +
+        '<td class="px-5 py-3.5 text-body-md text-light-on-surface">₹' + cost + '</td>' +
+        '<td class="px-5 py-3.5 text-body-md text-light-on-surface-variant">₹' + fee + '</td>' +
+        '<td class="px-5 py-3.5 font-label text-label-lg text-light-primary">₹' + payout + '</td>' +
+        '<td class="px-5 py-3.5 text-body-md text-light-on-surface">UPI Autopay</td>' +
+        '<td class="px-5 py-3.5"><span class="bg-emerald-container text-on-emerald-container px-2.5 py-0.5 rounded-full font-label text-label-md">Reconciled ✓</span></td>';
+      ledger.insertBefore(row, ledger.firstChild);
+      showToast('Review submitted & ₹' + payout + ' settled!');
+      navigateTo('payments');
+    }
+
+    function updateRate() {
+      var peak = document.getElementById('peakToggle').checked ? 2 : 0;
+      var demand = parseInt(document.getElementById('demandSlider').value, 10);
+      var supply = parseInt(document.getElementById('supplySlider').value, 10);
+      var floor = parseInt(document.getElementById('floorInput').value, 10) || 14;
+      var calc = Math.max(floor, 13 + peak + Math.round((demand - supply * 0.4) * 0.6));
+      document.getElementById('recRate').textContent = '₹' + calc + '/kWh';
+      document.getElementById('applyRateBtn').textContent = 'Apply Rate (₹' + calc + '/kWh)';
+    }
+
+    function applyOwnerRate() {
+      showToast('Updated listing rate to ' + document.getElementById('recRate').textContent);
+    }
+
+    function resolveCase() {
+      document.getElementById('inc2044Status').innerHTML = '<span class="bg-emerald-container text-on-emerald-container px-2.5 py-0.5 rounded-full font-label text-label-md">Resolved ✓</span>';
+      document.getElementById('inc2044Btn').textContent = 'View Log';
+      document.getElementById('inc2044Btn').className = 'px-3 py-1.5 rounded-DEFAULT border border-border-subtle font-label text-label-md text-light-on-surface-variant';
+      showToast('INC-2044 marked resolved');
+    }
+
+    document.getElementById('smartMatchToggle').addEventListener('change', filterChargers);
+
+    document.querySelectorAll('.slot-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.slot-btn').forEach(function (b) {
+          b.classList.remove('border-2', 'bg-emerald-container');
+          b.classList.add('border', 'bg-light-surface');
+        });
+        btn.classList.remove('border', 'bg-light-surface');
+        btn.classList.add('border-2', 'bg-emerald-container');
+        selectedHours = parseFloat(btn.getAttribute('data-hrs')) || 2;
+        document.getElementById('summarySlot').textContent = btn.getAttribute('data-slot');
+        updateCheckoutSummary();
+      });
+    });
+
+    document.querySelectorAll('.slot-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var isOpen = btn.classList.contains('bg-emerald-container');
+        var label = btn.querySelectorAll('span')[2];
+        if (isOpen) {
+          btn.classList.remove('border-light-primary', 'bg-emerald-container', 'text-on-emerald-container');
+          btn.classList.add('border-border-subtle', 'bg-light-surface-container', 'text-light-on-surface-variant');
+          label.textContent = 'Blocked';
+        } else {
+          btn.classList.remove('border-border-subtle', 'bg-light-surface-container', 'text-light-on-surface-variant');
+          btn.classList.add('border-light-primary', 'bg-emerald-container', 'text-on-emerald-container');
+          label.textContent = 'Open';
+        }
+      });
+    });
+
+    document.querySelectorAll('.risk-toggle').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        var score = 12;
+        document.querySelectorAll('.risk-toggle:checked').forEach(function (checked) {
+          score += parseInt(checked.getAttribute('data-weight'), 10);
+        });
+        score = Math.min(score, 96);
+        var arc = document.getElementById('riskArc');
+        var offset = 201 - (201 * score / 100);
+        arc.setAttribute('stroke-dashoffset', offset.toFixed(1));
+        document.getElementById('riskPct').textContent = score + '%';
+        var pill = document.getElementById('riskPill');
+        var label = document.getElementById('riskLabel');
+        if (score < 30) {
+          arc.setAttribute('stroke', '#059669');
+          pill.textContent = 'Low Risk: ' + score + '%';
+          pill.className = 'bg-emerald-container text-on-emerald-container px-3 py-1 rounded-full font-mono text-mono-md tabular-nums';
+          label.textContent = 'Low Risk · Auto-Cleared';
+          label.className = 'font-label text-label-md text-on-emerald-container mt-2';
+        } else if (score < 60) {
+          arc.setAttribute('stroke', '#D97706');
+          pill.textContent = 'Moderate: ' + score + '%';
+          pill.className = 'bg-amber-container text-on-amber-container px-3 py-1 rounded-full font-mono text-mono-md tabular-nums';
+          label.textContent = 'Moderate · Human Review';
+          label.className = 'font-label text-label-md text-on-amber-container mt-2';
+        } else {
+          arc.setAttribute('stroke', '#DC2626');
+          pill.textContent = 'Elevated: ' + score + '%';
+          pill.className = 'bg-light-error-container text-light-on-error-container px-3 py-1 rounded-full font-mono text-mono-md tabular-nums';
+          label.textContent = 'Flagged for Ops Review';
+          label.className = 'font-label text-label-md text-light-on-error-container mt-2';
+        }
+      });
+    });
+
+    setInterval(function () {
+      if (!chargingActive || sessionSeconds <= 0) return;
+      sessionSeconds -= 1;
+      sessionKwh += 0.002;
+      var h = String(Math.floor(sessionSeconds / 3600)).padStart(2, '0');
+      var m = String(Math.floor((sessionSeconds % 3600) / 60)).padStart(2, '0');
+      var s = String(sessionSeconds % 60).padStart(2, '0');
+      document.getElementById('sessionTimer').textContent = h + ':' + m + ':' + s;
+      document.getElementById('sessionKwh').textContent = sessionKwh.toFixed(1) + ' kWh';
+      document.getElementById('sessionCost').textContent = '₹' + (sessionKwh * activeCharger.price).toFixed(2);
+    }, 1000);
+
+    renderChargers(chargers);
+  </script>
+
+
+</body></html>
